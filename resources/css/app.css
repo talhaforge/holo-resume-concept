@@ -450,30 +450,88 @@
     text-underline-offset: 0.2em;
 }
 
-/* Bottom-left credit line shared by the Lobby, Projects, and Skills
-   screens (gallery, mobile, and standard views alike). */
-.credit-line {
-    margin: 0;
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.12em;
+/* Colophon: the credit row shared by the Lobby, Projects, and Skills
+   screens (gallery, mobile, and standard views alike). A hairline, then
+   the note on the left and the maker on the right; wraps on narrow screens. */
+.colophon {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 24px;
+    row-gap: 10px;
+    padding-top: 16px;
+    border-top: 1px solid #2a2c36;
+    color: #7f8193;
+}
+
+.colophon__note {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--lobby-quiet);
 }
 
-.credit-line--center {
-    text-align: center;
+.colophon__credit {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.4;
 }
 
-.credit-link {
-    color: inherit;
-    text-decoration: underline;
-    text-underline-offset: 2px;
+.colophon__avatar {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f6c27c, #e2683f, #b52e53);
+    color: #1a1410;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
 }
 
-.credit-link:hover,
-.credit-link:focus-visible {
+.colophon__text {
+    min-width: 0;
+}
+
+.colophon__name {
     color: var(--lobby-pearl);
+    font-weight: 600;
+}
+
+.colophon__link {
+    color: var(--lobby-pearl);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: #4a4c5a;
+    text-underline-offset: 1px;
+    border-radius: 2px;
+    transition: color var(--duration-fast) var(--ease-hover), text-decoration-color var(--duration-fast) var(--ease-hover);
+}
+
+.colophon__link:hover,
+.colophon__link:focus-visible {
+    color: #f2b84b;
+    text-decoration-color: #f2b84b;
+}
+
+.colophon .colophon__link:focus-visible {
+    outline: 2px solid #f2b84b;
+    outline-offset: 3px;
+}
+
+/* Inside a screen's footer voice: 20px from the tagline to the hairline
+   (the voice's 8px gap plus 12px). */
+.lobby-voice .colophon,
+.projects-voice .colophon,
+.skills-voice .colophon {
+    margin-top: 12px;
 }
 
 /* ======================================================================
@@ -1158,10 +1216,21 @@
 .lobby-voice {
     position: absolute;
     left: 48px;
+    right: 48px;
     bottom: 34px;
     display: flex;
     flex-direction: column;
     gap: 8px;
+}
+
+/* The voice spans the footer for the hairline; let clicks reach the stage
+   behind its empty parts. */
+.lobby-voice {
+    pointer-events: none;
+}
+
+.lobby-voice .colophon > * {
+    pointer-events: auto;
 }
 
 .lobby-voice__line {
@@ -1171,18 +1240,10 @@
     line-height: 1.05;
 }
 
-.lobby-voice__tag {
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--lobby-quiet);
-}
-
 .lobby-hint {
     position: absolute;
     right: 48px;
-    bottom: 38px;
+    bottom: 104px;
     font-size: 13px;
     font-weight: 500;
     color: var(--lobby-muted);
@@ -1977,10 +2038,21 @@
 .projects-voice {
     position: absolute;
     left: 48px;
+    right: 48px;
     bottom: 34px;
     display: flex;
     flex-direction: column;
     gap: 8px;
+}
+
+/* The voice spans the footer for the hairline; let clicks reach the stage
+   behind its empty parts. */
+.projects-voice {
+    pointer-events: none;
+}
+
+.projects-voice .colophon > * {
+    pointer-events: auto;
 }
 
 .projects-voice__line {
@@ -1990,18 +2062,10 @@
     line-height: 1.05;
 }
 
-.projects-voice__tag {
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--lobby-quiet);
-}
-
 .projects-hint {
     position: absolute;
     right: 48px;
-    bottom: 38px;
+    bottom: 104px;
     font-size: 13px;
     font-weight: 500;
     color: var(--lobby-muted);
@@ -2585,10 +2649,21 @@
 .skills-voice {
     position: absolute;
     left: 48px;
+    right: 48px;
     bottom: 34px;
     display: flex;
     flex-direction: column;
     gap: 8px;
+}
+
+/* The voice spans the footer for the hairline; let clicks reach the stage
+   behind its empty parts. */
+.skills-voice {
+    pointer-events: none;
+}
+
+.skills-voice .colophon > * {
+    pointer-events: auto;
 }
 
 .skills-voice__line {
@@ -2598,18 +2673,10 @@
     line-height: 1.05;
 }
 
-.skills-voice__tag {
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--lobby-quiet);
-}
-
 .skills-hint {
     position: absolute;
     right: 48px;
-    bottom: 38px;
+    bottom: 104px;
     font-size: 13px;
     font-weight: 500;
     color: var(--lobby-muted);

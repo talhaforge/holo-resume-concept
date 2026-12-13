@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Head, router, usePage } from '@inertiajs/vue3'
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import Colophon from '@/Components/shell/Colophon.vue'
 import DepthChrome, { type ScreenId } from '@/Components/shell/DepthChrome.vue'
 import { useOpenContact } from '@/composables/useContact'
 import { useMediaQuery } from '@/composables/useMediaQuery'
@@ -251,7 +252,7 @@ onUnmounted(() => {
 
                     <div class="skills-voice">
                         <span class="skills-voice__line">The whole stack, front to back.</span>
-                        <span class="skills-voice__tag">Concept &middot; Sample projects &middot; Designed &amp; built by Talha Ali, <a class="credit-link" href="https://robocoders.dev/" target="_blank" rel="noopener noreferrer">Robo Coders</a></span>
+                        <Colophon />
                     </div>
                     <div class="skills-hint">Pick a skill to see where it is used</div>
                 </div>
@@ -302,7 +303,7 @@ onUnmounted(() => {
                     <a class="projects-mobile__link" :href="routes.projects" @click.prevent="onNavigate('projects')">Projects</a>
                     <button type="button" class="projects-mobile__link" @click="openContact">Contact</button>
                 </div>
-                <p class="credit-line credit-line--center">Concept &middot; Sample projects &middot; Designed &amp; built by Talha Ali, <a class="credit-link" href="https://robocoders.dev/" target="_blank" rel="noopener noreferrer">Robo Coders</a></p>
+                <Colophon />
             </div>
         </template>
 
@@ -345,7 +346,7 @@ onUnmounted(() => {
                 </section>
             </div>
 
-            <p class="credit-line mt-10">Concept &middot; Sample projects &middot; Designed &amp; built by Talha Ali, <a class="credit-link" href="https://robocoders.dev/" target="_blank" rel="noopener noreferrer">Robo Coders</a></p>
+            <Colophon class="mt-5" />
         </template>
     </main>
 </template>

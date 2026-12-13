@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Head, router, usePage } from '@inertiajs/vue3'
 import { computed, nextTick, onMounted, onUnmounted, ref, watch, type ComponentPublicInstance } from 'vue'
+import Colophon from '@/Components/shell/Colophon.vue'
 import DepthChrome, { type ScreenId } from '@/Components/shell/DepthChrome.vue'
 import { useOpenContact } from '@/composables/useContact'
 import { useMediaQuery } from '@/composables/useMediaQuery'
@@ -355,7 +356,7 @@ onUnmounted(() => {
 
                 <div class="lobby-voice">
                     <span class="lobby-voice__line">A portfolio built to be explored.</span>
-                    <span class="lobby-voice__tag">Concept &middot; Sample projects &middot; Designed &amp; built by Talha Ali, <a class="credit-link" href="https://robocoders.dev/" target="_blank" rel="noopener noreferrer">Robo Coders</a></span>
+                    <Colophon />
                 </div>
                 <div class="lobby-hint">Click any layer to bring it forward</div>
             </div>
@@ -391,7 +392,7 @@ onUnmounted(() => {
                 </div>
                 <div class="lobby-voice lobby-voice--mobile">
                     <span class="lobby-voice__line">A portfolio built to be explored.</span>
-                    <span class="lobby-voice__tag">Concept &middot; Sample projects &middot; Designed &amp; built by Talha Ali, <a class="credit-link" href="https://robocoders.dev/" target="_blank" rel="noopener noreferrer">Robo Coders</a></span>
+                    <Colophon />
                 </div>
             </div>
 
@@ -445,7 +446,7 @@ onUnmounted(() => {
                 </div>
             </div>
 
-            <p class="credit-line mt-10">Concept &middot; Sample projects &middot; Designed &amp; built by Talha Ali, <a class="credit-link" href="https://robocoders.dev/" target="_blank" rel="noopener noreferrer">Robo Coders</a></p>
+            <Colophon class="mt-5" />
         </template>
     </main>
 </template>
