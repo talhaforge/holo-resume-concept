@@ -1420,6 +1420,25 @@
     justify-content: center;
 }
 
+/* Under 768px the colophon closes the page, below the actions: the column's
+   16px gap plus 8px makes the 24px above it, and the column's bottom
+   padding already includes the safe area. From 768px up it stays in the
+   card under the tagline. */
+.lobby-mobile > .colophon--end {
+    display: none;
+}
+
+@media (max-width: 767px) {
+    .lobby-mobile > .colophon--end {
+        display: flex;
+        margin-top: 8px;
+    }
+
+    .lobby-voice--mobile .colophon--inline {
+        display: none;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .lobby-bloom,
     .lobby-meta__here i,
