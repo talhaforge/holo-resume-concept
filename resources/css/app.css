@@ -38,7 +38,7 @@
     --duration-base: 600ms;
     --duration-camera: 1000ms;
 
-    /* Lobby (Direction 04, "Layers of Light") — scoped to the Lobby screen only. */
+    /* Lobby (Direction 04, "Layers of Light"). Scoped to the Lobby screen only. */
     --lobby-ink: #090b0f;
     --lobby-pearl: #f4eee4;
     --lobby-muted: #cfc8be;
@@ -416,7 +416,7 @@
     padding: 5.25rem 0 5rem;
 }
 
-/* The 1440x900 reference frame used by Lobby, Projects, and Skills: each
+/* The 1440x900 reference frame used by Lobby, Projects and Skills: each
    screen is authored at this fixed size and scaled as one unit to fit the
    viewport (see useStageScale). */
 .stage-1440 {
@@ -450,8 +450,8 @@
     text-underline-offset: 0.2em;
 }
 
-/* Colophon: the credit row shared by the Lobby, Projects, and Skills
-   screens (gallery, mobile, and standard views alike). A hairline, then
+/* Colophon: the credit row shared by the Lobby, Projects and Skills
+   screens (gallery, mobile and standard views alike). A hairline, then
    the note on the left and the maker on the right; wraps on narrow screens. */
 .colophon {
     display: flex;
@@ -535,7 +535,7 @@
 }
 
 /* ======================================================================
-   Lobby — Direction 04, "Layers of Light"
+   Lobby: Direction 04, "Layers of Light"
    Ported from docs/mockups/holo-lobby-direction-04.html. Scoped to the
    Lobby screen only; nothing here is shared with Projects Hall or Skills.
    ====================================================================== */
@@ -1420,23 +1420,11 @@
     justify-content: center;
 }
 
-/* Under 768px the colophon closes the page, below the actions: the column's
+/* The colophon closes the mobile page, below the actions: the column's
    16px gap plus 8px makes the 24px above it, and the column's bottom
-   padding already includes the safe area. From 768px up it stays in the
-   card under the tagline. */
-.lobby-mobile > .colophon--end {
-    display: none;
-}
-
-@media (max-width: 767px) {
-    .lobby-mobile > .colophon--end {
-        display: flex;
-        margin-top: 8px;
-    }
-
-    .lobby-voice--mobile .colophon--inline {
-        display: none;
-    }
+   padding already includes the safe area. */
+.lobby-mobile > .colophon {
+    margin-top: 8px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1462,7 +1450,7 @@
 }
 
 /* ======================================================================
-   Projects Hall — "Layers of Light"
+   Projects Hall: "Layers of Light"
    Ported from docs/mockups/holo-projects.html. Scoped to the Projects
    screen only; shares only the generic DepthChrome / stage-1440 / tokens
    with Lobby, nothing from the older orbital Projects Hall below.
@@ -1600,7 +1588,7 @@
 }
 
 /* Resting panes sit at slightly different real depths (rather than all at
-   z=0) so the 3D painter's order always matches their visual rank — without
+   z=0) so the 3D painter's order always matches their visual rank. Without
    this, two coplanar panes fall back to DOM order, which doesn't track rank
    once `front` has rotated past the first few projects, and a hovered pane
    could paint behind an unrelated neighbour. */
@@ -2099,7 +2087,7 @@
 
 /* Reduced motion drops the animated slide between slots and the pointer
    tilt, but a hovered pane still needs its lift/turn applied (instantly,
-   with no transition) — without it, the pane snaps back to a position
+   with no transition). Without it, the pane snaps back to a position
    that lets its neighbour's edge cover its own text again. */
 .projects-stage.calm .projects-sheet {
     transition:
@@ -2149,6 +2137,13 @@
         var(--lobby-ink);
     color: var(--lobby-pearl);
     font-family: var(--font-sans);
+}
+
+/* The colophon closes the mobile Projects and Skills pages; when the
+   content is shorter than the screen it sits at the bottom. */
+.projects-mobile > .colophon,
+.skills-mobile > .colophon {
+    margin-top: auto;
 }
 
 .projects-mobile__head {
@@ -2366,7 +2361,7 @@
 }
 
 /* ======================================================================
-   Skills Observatory — "Layers of Light"
+   Skills Observatory: "Layers of Light"
    Ported from docs/mockups/holo-skills.html. Scoped to the Skills screen
    only; shares only the generic DepthChrome / stage-1440 / tokens with
    Lobby and Projects.

@@ -13,7 +13,7 @@ declare(strict_types=1);
  * only when that entry is your own verified information.
  *
  * Links:
- * - Use https URLs only. Invalid, empty, and non-https links are omitted.
+ * - Use https URLs only. Invalid, empty and non-https links are omitted.
  * - Leave demo_url and repository_url unset until you have a real URL.
  * - Images must be a site path under /images/ that exists in public/, or an https URL.
  *
@@ -52,10 +52,10 @@ return [
             'slug' => 'operations-console',
             'title' => 'Operations Console',
             'category' => 'Internal tools',
-            'label' => 'A queue of requests, owners, and release state',
-            'summary' => 'A sample workspace for scanning a queue of requests, owners, and release state.',
+            'label' => 'A queue of requests, owners and release state',
+            'summary' => 'A sample workspace for scanning a queue of requests, owners and release state.',
             'purpose' => 'Show a dense operational product that stays calm enough to read in a minute.',
-            'built' => 'A filterable queue, a detail sheet, and status shown in text, not colour alone.',
+            'built' => 'A filterable queue, a detail sheet and status shown in text, not colour alone.',
             'role' => 'Sample role: interface structure and frontend implementation. Replace with your actual responsibility.',
             'technologies' => ['Laravel', 'Vue', 'Inertia.js', 'TypeScript', 'Tailwind CSS'],
             'features' => [
@@ -66,16 +66,16 @@ return [
             'status' => 'concept',
             'sample' => true,
             'skills' => ['laravel', 'vue', 'inertia', 'typescript', 'tailwind', 'accessibility', 'testing', 'product-interfaces'],
-            'case_study' => 'Sample case study. The console is a fictional exercise in arranging operational information so a busy person can see what needs attention. Replace this with what you actually built, the constraints you worked under, and only the outcomes you can verify.',
+            'case_study' => 'Sample case study. The console is a fictional exercise in arranging operational information so a busy person can see what needs attention. Replace this with what you actually built, the constraints you worked under and only the outcomes you can verify.',
         ],
         [
             'slug' => 'booking-workspace',
             'title' => 'Booking Workspace',
             'category' => 'Scheduling',
-            'label' => 'Availability, holds, and confirmed sessions',
-            'summary' => 'A sample scheduling surface for availability, holds, and confirmed sessions.',
+            'label' => 'Availability, holds and confirmed sessions',
+            'summary' => 'A sample scheduling surface for availability, holds and confirmed sessions.',
             'purpose' => 'Make a calendar workflow understandable without a wall of form fields.',
-            'built' => 'Day and week views, a hold-then-confirm flow, and a review step before booking.',
+            'built' => 'Day and week views, a hold-then-confirm flow and a review step before booking.',
             'role' => 'Sample role: application flow and interface implementation.',
             'technologies' => ['Laravel', 'Vue', 'Inertia.js', 'PostgreSQL', 'Tailwind CSS'],
             'features' => [
@@ -86,20 +86,20 @@ return [
             'status' => 'concept',
             'sample' => true,
             'skills' => ['laravel', 'vue', 'inertia', 'postgresql', 'tailwind', 'product-interfaces', 'api-design'],
-            'case_study' => 'Sample case study. This workspace is a fictional scheduling product used to demonstrate structure, empty states, and a clear primary action. Do not treat it as a launched client product.',
+            'case_study' => 'Sample case study. This workspace is a fictional scheduling product used to demonstrate structure, empty states and a clear primary action. Do not treat it as a launched client product.',
         ],
         [
             'slug' => 'content-studio',
             'title' => 'Content Studio',
             'category' => 'Editorial',
-            'label' => 'Draft, review, and publish structured pages',
-            'summary' => 'A sample editorial desk for drafting, reviewing, and publishing structured pages.',
+            'label' => 'Draft, review and publish structured pages',
+            'summary' => 'A sample editorial desk for drafting, reviewing and publishing structured pages.',
             'purpose' => 'Keep a long-form editing task legible for writers and reviewers.',
             'built' => 'A draft-review-published path and a reading column with a comfortable measure.',
             'role' => 'Sample role: information architecture and interface implementation.',
             'technologies' => ['Vue', 'TypeScript', 'Tailwind CSS'],
             'features' => [
-                'A draft, review, and published path with plain-language states',
+                'A draft, review and published path with plain-language states',
                 'A reading column that stays within a comfortable measure',
                 'Keyboard access to the primary editing actions',
             ],
@@ -112,10 +112,10 @@ return [
             'slug' => 'inventory-board',
             'title' => 'Inventory Board',
             'category' => 'Inventory',
-            'label' => 'Stock positions, thresholds, and replenishment',
-            'summary' => 'A sample board for stock positions, thresholds, and incoming replenishment.',
+            'label' => 'Stock positions, thresholds and replenishment',
+            'summary' => 'A sample board for stock positions, thresholds and incoming replenishment.',
             'purpose' => 'Turn a table of quantities into something a person can act on.',
-            'built' => 'Thresholds labelled in words, a compact phone layout, and a note on each adjustment.',
+            'built' => 'Thresholds labelled in words, a compact phone layout and a note on each adjustment.',
             'role' => 'Sample role: data shaping and interface implementation.',
             'technologies' => ['Laravel', 'Vue', 'PostgreSQL'],
             'features' => [
@@ -132,10 +132,10 @@ return [
             'slug' => 'support-inbox',
             'title' => 'Support Inbox',
             'category' => 'Support',
-            'label' => 'Assign, pause, and resolve conversations',
-            'summary' => 'A sample inbox for assigning, pausing, and resolving customer conversations.',
+            'label' => 'Assign, pause and resolve conversations',
+            'summary' => 'A sample inbox for assigning, pausing and resolving customer conversations.',
             'purpose' => 'Help a support team see the next conversation without losing the thread.',
-            'built' => 'Explicit assignment and resolution actions, and filters that work without hover.',
+            'built' => 'Filters that work without hover, plus explicit assignment and resolution actions.',
             'role' => 'Sample role: interface implementation with an emphasis on keyboard use.',
             'technologies' => ['Vue', 'TypeScript', 'Inertia.js', 'Tailwind CSS'],
             'features' => [
@@ -176,7 +176,7 @@ return [
             'title' => 'Laravel',
             'category' => 'technology',
             'layer' => 'application',
-            'description' => 'PHP framework used for application structure, routing, and backend logic.',
+            'description' => 'PHP framework used for application structure, routing and backend logic.',
             'sample' => false,
         ],
         [
@@ -200,7 +200,7 @@ return [
             'title' => 'REST APIs',
             'category' => 'technology',
             'layer' => 'application',
-            'description' => 'HTTP APIs for connecting applications, services, and third-party platforms.',
+            'description' => 'HTTP APIs for connecting applications, services and third-party platforms.',
             'sample' => false,
         ],
         [

@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="color-scheme" content="dark">
-        <title>{{ $title }} — Holo Resume</title>
+        <title>{{ $title }} · Holo Resume</title>
         <style>
             :root { color-scheme: dark; }
             * { box-sizing: border-box; }

@@ -392,7 +392,6 @@ onUnmounted(() => {
                 </div>
                 <div class="lobby-voice lobby-voice--mobile">
                     <span class="lobby-voice__line">A portfolio built to be explored.</span>
-                    <Colophon class="colophon--inline" />
                 </div>
             </div>
 
@@ -406,7 +405,7 @@ onUnmounted(() => {
                 </button>
             </div>
 
-            <Colophon class="colophon--end" />
+            <Colophon />
         </div>
         </template>
 

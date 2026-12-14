@@ -11,7 +11,7 @@ interface WindowSlot {
  * four flanking panes: one "previous" pane on the left, and up to three
  * "next" panes on the right (the exact geometry calibrated in the mockup,
  * which happens to fit exactly five projects at once). With more projects
- * than that, the window simply slides as `front` changes — the rest are
+ * than that, the window simply slides as `front` changes. The rest are
  * reachable via the arrow keys or the prev/next buttons, the same way
  * Lobby only ever shows four sheets regardless of how many destinations
  * exist.

@@ -4,7 +4,7 @@ import { createApp, h, type DefineComponent } from 'vue'
 const pages = import.meta.glob<DefineComponent>('./Pages/**/*.vue')
 
 createInertiaApp({
-    title: (title) => (title ? `${title} — Holo Resume` : 'Holo Resume'),
+    title: (title) => (title ? `${title} · Holo Resume` : 'Holo Resume'),
     resolve: (name) => {
         const page = pages[`./Pages/${name}.vue`]
 

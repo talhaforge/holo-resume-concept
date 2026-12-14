@@ -9,7 +9,7 @@ use Illuminate\Support\Str;
 /**
  * Loads and sanitises portfolio content.
  *
- * Invalid links, missing images, unknown skill references, and incomplete
+ * Invalid links, missing images, unknown skill references and incomplete
  * entries are dropped or emptied. They never throw during a page render.
  */
 final class PortfolioCatalog

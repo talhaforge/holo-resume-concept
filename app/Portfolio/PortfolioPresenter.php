@@ -263,15 +263,15 @@ final class PortfolioPresenter
         $pages = [
             'lobby' => [
                 'title' => 'Lobby',
-                'description' => 'A walkable portfolio for a full-stack Laravel & Vue.js developer, with a projects hall, a skills screen, and a standard reading view.',
+                'description' => 'A walkable portfolio for a full-stack Laravel & Vue.js developer, with a projects hall, a skills screen and a standard reading view.',
             ],
             'projects' => [
                 'title' => 'Projects hall',
-                'description' => 'Sample projects in the Holo Resume gallery. Open a piece for its purpose, role, technologies, and links when they are configured.',
+                'description' => 'Sample projects in the Holo Resume gallery. Open a piece for its purpose, role, technologies and links when they are configured.',
             ],
             'skills' => [
                 'title' => 'Skills',
-                'description' => 'The technologies I use, what I build with them, and the projects they connect to.',
+                'description' => 'The technologies I use, what I build with them and the projects they connect to.',
             ],
         ];
 
@@ -279,7 +279,7 @@ final class PortfolioPresenter
 
         return [
             'title' => $page['title'],
-            'fullTitle' => $page['title'].' — Holo Resume',
+            'fullTitle' => $page['title'].' · Holo Resume',
             'description' => $page['description'],
         ];
     }

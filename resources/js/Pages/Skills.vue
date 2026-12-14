@@ -42,7 +42,7 @@ interface LayerSpec {
 
 const LAYERS: LayerSpec[] = [
     { key: 'infrastructure', label: 'DEEP', title: 'Infrastructure', subtitle: 'Where it runs and how it ships' },
-    { key: 'application', label: 'MIDDLE', title: 'Application', subtitle: 'Logic, data, and the flows between them' },
+    { key: 'application', label: 'MIDDLE', title: 'Application', subtitle: 'Logic, data and the flows between them' },
     { key: 'interface', label: 'FRONT', title: 'Interface', subtitle: 'What people see and touch' },
 ]
 
@@ -202,7 +202,7 @@ onUnmounted(() => {
                             <span class="skills-intro__index">02</span>
                             <h1 class="skills-intro__name">Skills</h1>
                         </span>
-                        <span class="skills-intro__desc">One stack, read front to back: what people touch, the logic behind it, and where it runs.</span>
+                        <span class="skills-intro__desc">One stack, read front to back: what people touch, the logic behind it and where it runs.</span>
                     </div>
 
                     <div class="skills-scene">
@@ -262,7 +262,7 @@ onUnmounted(() => {
                 <div class="skills-mobile__head">
                     <p class="skills-mobile__tag">Skills</p>
                     <h1 class="skills-mobile__title">One stack, front to back.</h1>
-                    <p class="skills-mobile__desc">What people touch, the logic behind it, and where it runs.</p>
+                    <p class="skills-mobile__desc">What people touch, the logic behind it and where it runs.</p>
                 </div>
 
                 <div v-for="layer in LAYERS" :key="layer.key" class="skills-mobile__layer" :data-layer="layer.key">

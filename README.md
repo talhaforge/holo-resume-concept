@@ -58,7 +58,7 @@ Edit `content/portfolio.php` to change the name, role, skills, projects and link
 
 ## About the content
 
-My name, skills and links are real. The six projects are samples written for this concept, and each one is labelled as a sample project on the page.
+My name, skills and links are real. The six projects are samples written for this concept. Each one is labelled as a sample project on the page.
 
 ## Contact
 
