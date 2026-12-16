@@ -8,6 +8,8 @@ Each section is a sheet in a stack. You start in the Lobby and bring Projects, S
 
 ## Preview
 
+https://github.com/user-attachments/assets/e8ab49ca-069b-4549-994e-e1f3429b4cac
+
 ![Lobby](https://raw.githubusercontent.com/talhaforge/holo-resume-concept/main/docs/screenshots/lobby.png)
 
 ![Projects Hall](https://raw.githubusercontent.com/talhaforge/holo-resume-concept/main/docs/screenshots/projects.png)
