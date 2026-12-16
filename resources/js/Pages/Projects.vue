@@ -83,6 +83,21 @@ watch(front, () => {
     })
 })
 
+const tabsRef = ref<HTMLElement | null>(null)
+
+// The mobile tab row scrolls sideways; keep the active tab in view.
+function revealActiveTab() {
+    const tabs = tabsRef.value
+    const tab = tabs?.querySelector<HTMLElement>('.is-active')
+
+    if (tabs && tab) {
+        const offset = tab.getBoundingClientRect().left - tabs.getBoundingClientRect().left
+        tabs.scrollLeft += offset - (tabs.clientWidth - tab.offsetWidth) / 2
+    }
+}
+
+watch([front, tabsRef], revealActiveTab, { flush: 'post' })
+
 function selectProject(slug: string) {
     const project = props.projects.find((item) => item.slug === slug)
 
@@ -90,7 +105,7 @@ function selectProject(slug: string) {
         return
     }
 
-    router.visit(withView(project.href, props.view), { preserveScroll: true })
+    router.visit(withView(project.href, props.view), { preserveScroll: true, preserveState: true })
 }
 
 function step(direction: number) {
@@ -102,7 +117,7 @@ function step(direction: number) {
     const project = props.projects[nextIndex]
 
     if (project) {
-        router.visit(withView(project.href, props.view), { preserveScroll: true })
+        router.visit(withView(project.href, props.view), { preserveScroll: true, preserveState: true })
     }
 }
 
@@ -324,7 +339,7 @@ onUnmounted(() => {
                 <p v-if="projects.length === 0" class="projects-empty">No exhibits yet. Add projects in content/portfolio.php.</p>
 
                 <template v-else-if="frontProject">
-                    <div class="projects-mobile__tabs" role="tablist" aria-label="Projects">
+                    <div ref="tabsRef" class="projects-mobile__tabs" role="tablist" aria-label="Projects">
                         <button
                             v-for="(project, i) in projects"
                             :key="project.slug"

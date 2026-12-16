@@ -81,7 +81,7 @@ function pickSkill(slug: string) {
         return
     }
 
-    router.visit(withView(skill.href, props.view), { preserveScroll: true })
+    router.visit(withView(skill.href, props.view), { preserveScroll: true, preserveState: true })
 }
 
 function setView(next: ViewMode) {

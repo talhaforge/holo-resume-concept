@@ -412,6 +412,56 @@
     transform-origin: center center;
 }
 
+/* The stage is scaled down to fit (about 0.71 at 1024px wide), so its smaller
+   controls get an invisible hit area that stays 44px tall once scaled. */
+.stage-1440 :is(.lobby-brand, .lobby-top nav a, .lobby-motion, .lobby-quiet, .lobby-back, .contact-links__pill, .projects-sheet__nav-btn) {
+    position: relative;
+}
+
+.stage-1440 :is(.lobby-brand, .lobby-top nav a, .lobby-motion, .lobby-quiet, .lobby-back, .contact-links__pill, .projects-sheet__nav-btn)::after {
+    content: '';
+    position: absolute;
+    inset: var(--hit-area, -10px 0);
+}
+
+.stage-1440 .lobby-brand {
+    --hit-area: -20px 0;
+}
+
+.stage-1440 .contact-links__pill {
+    --hit-area: -16px 0;
+}
+
+.stage-1440 .projects-sheet__nav-btn {
+    --hit-area: -10px -4px;
+}
+
+@media (max-width: 1279px) {
+    .stage-1440 .lobby-rail {
+        top: 298px;
+    }
+
+    .stage-1440 .lobby-rail__item {
+        height: 62px;
+    }
+
+    .stage-1440 .projects-sheet__nav {
+        gap: 18px;
+    }
+
+    .stage-1440 .projects-sheet__nav-btn {
+        --hit-area: -10px -9px;
+    }
+}
+
+.stage-1440 .colophon .colophon__link {
+    padding-block: 23px;
+}
+
+.stage-1440 .colophon .colophon__link:focus-visible {
+    outline-offset: -20px;
+}
+
 /* Small label/value text pair reused by the Projects and Skills standard
    (non-gallery) views. */
 .case-file__label {
@@ -508,6 +558,16 @@
 .colophon .colophon__link:focus-visible {
     outline: 2px solid #f2b84b;
     outline-offset: 3px;
+}
+
+/* Inline padding grows the tap area to 44px without moving the text; the
+   negative offset keeps the focus ring where it was. */
+.colophon .colophon__link {
+    padding-block: 14px;
+}
+
+.colophon .colophon__link:focus-visible {
+    outline-offset: -11px;
 }
 
 /* Inside a screen's footer voice: 20px from the tagline to the hairline
@@ -1440,6 +1500,14 @@
     justify-content: center;
 }
 
+/* Keep the button label on one line on the narrowest phones. */
+@media (max-width: 359px) {
+    .lobby-cta--full .lobby-cta__label {
+        padding-inline: 16px;
+        white-space: nowrap;
+    }
+}
+
 /* The colophon closes the mobile page, below the actions: the column's
    16px gap plus 8px makes the 24px above it, and the column's bottom
    padding already includes the safe area. */
@@ -2187,6 +2255,7 @@
 }
 
 .projects-mobile__tabs {
+    flex-shrink: 0;
     display: flex;
     gap: 0.5rem;
     overflow-x: auto;
@@ -2272,6 +2341,12 @@
 }
 
 /* ---------- standard view ---------- */
+
+/* Standalone text links: a 44px tap area that takes no extra room. */
+.standard-page .btn-quiet {
+    padding-block: 10px;
+    margin-block: -10px;
+}
 
 .projects-standard {
     max-width: 64rem;
@@ -2843,9 +2918,25 @@
 }
 
 .skills-mobile__layer .skills-chip {
-    height: 44px;
-    padding: 0 14px;
+    height: auto;
+    min-height: 44px;
+    padding: 8px 14px;
     font-size: 0.9rem;
+}
+
+.skills-mobile__layer .skills-chip__dot {
+    flex: none;
+    background: #ff7c48;
+}
+
+.skills-mobile__layer .skills-layer__detail {
+    gap: 0 10px;
+}
+
+.skills-mobile__layer .skills-layer__detail a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
 }
 
 /* ---------- standard view ---------- */
