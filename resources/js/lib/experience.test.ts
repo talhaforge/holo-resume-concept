@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isCurrentPath, nextTrapIndex, relatedSkills, withView } from '@/lib/experience'
+import { conversationLink, isCurrentPath, relatedSkills, withView } from '@/lib/experience'
 
 describe('portfolio interaction helpers', () => {
     it('adds and removes the view query without dropping other parameters', () => {
@@ -8,12 +8,18 @@ describe('portfolio interaction helpers', () => {
         expect(withView('/projects?foo=1', 'standard')).toBe('/projects?foo=1&view=standard')
     })
 
-    it('cycles focus inside a trap', () => {
-        expect(nextTrapIndex(0, 3, false)).toBe(1)
-        expect(nextTrapIndex(2, 3, false)).toBe(0)
-        expect(nextTrapIndex(0, 3, true)).toBe(2)
-        expect(nextTrapIndex(-1, 3, false)).toBe(0)
-        expect(nextTrapIndex(0, 0, false)).toBe(0)
+    it('starts a conversation by email, then LinkedIn', () => {
+        const links = [
+            { label: 'Website', url: 'https://example.com/' },
+            { label: 'LinkedIn', url: 'https://www.linkedin.com/in/demo' },
+        ]
+
+        expect(conversationLink({ email: 'me@example.com', links })).toEqual({
+            href: 'mailto:me@example.com?subject=Hello%20from%20your%20portfolio',
+            newTab: false,
+        })
+        expect(conversationLink({ email: null, links })).toEqual({ href: 'https://www.linkedin.com/in/demo', newTab: true })
+        expect(conversationLink({ email: null, links: [] })).toBeNull()
     })
 
     it('drops unknown and duplicate skill references', () => {

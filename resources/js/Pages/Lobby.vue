@@ -2,12 +2,12 @@
 import { Head, router, usePage } from '@inertiajs/vue3'
 import { computed, nextTick, onMounted, onUnmounted, ref, watch, type ComponentPublicInstance } from 'vue'
 import Colophon from '@/Components/shell/Colophon.vue'
+import ContactLinks from '@/Components/shell/ContactLinks.vue'
 import DepthChrome, { type ScreenId } from '@/Components/shell/DepthChrome.vue'
-import { useOpenContact } from '@/composables/useContact'
 import { useMediaQuery } from '@/composables/useMediaQuery'
 import { useMotionToggle } from '@/composables/useMotionToggle'
 import { useStageScale } from '@/composables/useStageScale'
-import { withView } from '@/lib/experience'
+import { conversationLink, withView } from '@/lib/experience'
 import PortfolioLayout from '@/Layouts/PortfolioLayout.vue'
 import type { Destination, Identity, PageMeta, Shell, ViewMode } from '@/types/portfolio'
 
@@ -23,8 +23,8 @@ const props = defineProps<{
 
 const page = usePage<{ shell: Shell }>()
 const contact = computed(() => page.props.shell.contact)
+const conversation = computed(() => conversationLink(contact.value))
 
-const openContact = useOpenContact()
 const isMobile = useMediaQuery('(max-width: 899px)')
 const { root: stageRoot, scale } = useStageScale(1440, 900)
 const { reduced, toggle: toggleMotion } = useMotionToggle()
@@ -87,7 +87,10 @@ const sheets = computed<SheetContent[]>(() => [
     { id: 'contact', index: '03', title: 'Contact', description: destinationById.value.contact?.summary ?? '' },
 ])
 
-const active = ref<SheetId>('lobby')
+// Other pages link to /#contact to land with the Contact sheet in front.
+// On a full page load Inertia has not added the hash to page.url yet.
+const startsOnContact = [page.url, window.location.hash].some((url) => url.endsWith('#contact'))
+const active = ref<SheetId>(startsOnContact ? 'contact' : 'lobby')
 const sheenId = ref<SheetId | null>(null)
 const bodyRefs: Partial<Record<SheetId, HTMLElement>> = {}
 
@@ -202,7 +205,7 @@ onMounted(() => {
         () => {
             settlingActive.value = true
             introActive.value = false
-            sheenId.value = 'lobby'
+            sheenId.value = active.value
             settleTimer = window.setTimeout(() => {
                 settlingActive.value = false
             }, 1800)
@@ -302,6 +305,7 @@ onUnmounted(() => {
                                 <div class="lobby-identity">
                                     <h2>{{ sheet.title }}</h2>
                                     <div class="lobby-space-copy">{{ sheet.description }}</div>
+                                    <ContactLinks v-if="sheet.id === 'contact'" :links="contact.links" />
                                 </div>
                                 <div class="lobby-actions">
                                     <button
@@ -326,12 +330,18 @@ onUnmounted(() => {
                                             <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 11h15M12 5l6 6-6 6" /></svg>
                                         </span>
                                     </button>
-                                    <button v-else class="lobby-cta" type="button" @click="openContact">
+                                    <a
+                                        v-else-if="conversation"
+                                        class="lobby-cta"
+                                        :href="conversation.href"
+                                        :target="conversation.newTab ? '_blank' : undefined"
+                                        :rel="conversation.newTab ? 'noopener noreferrer' : undefined"
+                                    >
                                         <span class="lobby-cta__label">Start a conversation</span>
                                         <span class="lobby-cta__tile">
                                             <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 11h15M12 5l6 6-6 6" /></svg>
                                         </span>
-                                    </button>
+                                    </a>
                                     <button class="lobby-back" type="button" @click="go('lobby')">
                                         <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 9H3M8 4L3 9l5 5" /></svg>
                                         Back to Lobby
@@ -371,39 +381,73 @@ onUnmounted(() => {
                     class="lobby-mobile__tab"
                     :class="`s-${sheet.id}`"
                     role="tab"
-                    @click="sheet.id === 'contact' ? openContact() : router.visit(sheet.id === 'projects' ? entry.hall : entry.skills)"
+                    @click="sheet.id === 'contact' ? go('contact') : router.visit(sheet.id === 'projects' ? entry.hall : entry.skills)"
                 >
                     {{ sheet.title }}
                 </button>
             </div>
 
-            <div class="lobby-mobile__card">
-                <div class="lobby-meta">
-                    <span class="lobby-meta__where">00 &nbsp;LOBBY</span>
-                    <span class="lobby-meta__here"><i></i>You are here</span>
-                </div>
-                <div class="lobby-identity">
-                    <h1>{{ identity.name ?? 'Your Name' }}</h1>
-                    <div class="lobby-role-row">
-                        <span class="lobby-role">{{ identity.role }}</span>
-                        <span class="lobby-stackline">{{ identity.stack }}</span>
+            <template v-if="active === 'contact'">
+                <div :ref="(el) => setBodyRef('contact', el)" class="lobby-mobile__card" tabindex="-1">
+                    <div class="lobby-meta">
+                        <span>03 &nbsp;CONTACT</span>
                     </div>
-                    <div class="lobby-pitch">{{ identity.lede }}</div>
+                    <div class="lobby-identity">
+                        <h2>Contact</h2>
+                        <div class="lobby-space-copy">{{ destinationById.contact?.summary }}</div>
+                        <ContactLinks :links="contact.links" />
+                    </div>
                 </div>
-                <div class="lobby-voice lobby-voice--mobile">
-                    <span class="lobby-voice__line">A portfolio built to be explored.</span>
-                </div>
-            </div>
 
-            <div class="lobby-mobile__actions">
-                <a class="lobby-quiet" :href="entry.standard" @click.prevent="onOpenStandard">Read standard profile</a>
-                <button class="lobby-cta lobby-cta--full" type="button" @click="router.visit(entry.hall)">
-                    <span class="lobby-cta__label">Enter the experience</span>
-                    <span class="lobby-cta__tile">
-                        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 11h15M12 5l6 6-6 6" /></svg>
-                    </span>
-                </button>
-            </div>
+                <div class="lobby-mobile__actions">
+                    <button class="lobby-back lobby-cta--full" type="button" @click="go('lobby')">
+                        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 9H3M8 4L3 9l5 5" /></svg>
+                        Back to Lobby
+                    </button>
+                    <a
+                        v-if="conversation"
+                        class="lobby-cta lobby-cta--full"
+                        :href="conversation.href"
+                        :target="conversation.newTab ? '_blank' : undefined"
+                        :rel="conversation.newTab ? 'noopener noreferrer' : undefined"
+                    >
+                        <span class="lobby-cta__label">Start a conversation</span>
+                        <span class="lobby-cta__tile">
+                            <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 11h15M12 5l6 6-6 6" /></svg>
+                        </span>
+                    </a>
+                </div>
+            </template>
+
+            <template v-else>
+                <div class="lobby-mobile__card">
+                    <div class="lobby-meta">
+                        <span class="lobby-meta__where">00 &nbsp;LOBBY</span>
+                        <span class="lobby-meta__here"><i></i>You are here</span>
+                    </div>
+                    <div class="lobby-identity">
+                        <h1>{{ identity.name ?? 'Your Name' }}</h1>
+                        <div class="lobby-role-row">
+                            <span class="lobby-role">{{ identity.role }}</span>
+                            <span class="lobby-stackline">{{ identity.stack }}</span>
+                        </div>
+                        <div class="lobby-pitch">{{ identity.lede }}</div>
+                    </div>
+                    <div class="lobby-voice lobby-voice--mobile">
+                        <span class="lobby-voice__line">A portfolio built to be explored.</span>
+                    </div>
+                </div>
+
+                <div class="lobby-mobile__actions">
+                    <a class="lobby-quiet" :href="entry.standard" @click.prevent="onOpenStandard">Read standard profile</a>
+                    <button class="lobby-cta lobby-cta--full" type="button" @click="router.visit(entry.hall)">
+                        <span class="lobby-cta__label">Enter the experience</span>
+                        <span class="lobby-cta__tile">
+                            <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 11h15M12 5l6 6-6 6" /></svg>
+                        </span>
+                    </button>
+                </div>
+            </template>
 
             <Colophon />
         </div>

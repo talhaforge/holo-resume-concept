@@ -42,8 +42,8 @@ return [
         'body' => '',
         'links' => [
             ['label' => 'Website', 'url' => 'https://robocoders.dev/'],
-            ['label' => 'LinkedIn', 'url' => 'https://www.linkedin.com/in/talha-ali-b7959b132'],
-            ['label' => 'GitHub', 'url' => 'https://github.com/talhaali3301'],
+            ['label' => 'LinkedIn', 'url' => 'https://www.linkedin.com/in/talhaforge'],
+            ['label' => 'GitHub', 'url' => 'https://github.com/talhaforge'],
         ],
     ],
 

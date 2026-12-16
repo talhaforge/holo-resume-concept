@@ -1,4 +1,4 @@
-import type { SkillRef, ViewMode } from '@/types/portfolio'
+import type { Contact, SkillRef, ViewMode } from '@/types/portfolio'
 
 export function withView(href: string, view: ViewMode): string {
     const [path, query = ''] = href.split('?')
@@ -15,18 +15,15 @@ export function withView(href: string, view: ViewMode): string {
     return next ? `${path}?${next}` : path
 }
 
-export function nextTrapIndex(current: number, count: number, shift: boolean): number {
-    if (count <= 0) {
-        return 0
+/** Where "Start a conversation" goes: email when there is one, otherwise LinkedIn. */
+export function conversationLink(contact: Pick<Contact, 'email' | 'links'>): { href: string; newTab: boolean } | null {
+    if (contact.email) {
+        return { href: `mailto:${contact.email}?subject=${encodeURIComponent('Hello from your portfolio')}`, newTab: false }
     }
 
-    const index = Number.isFinite(current) ? current : 0
+    const linkedIn = contact.links.find((link) => link.label.toLowerCase() === 'linkedin')
 
-    if (shift) {
-        return index <= 0 ? count - 1 : index - 1
-    }
-
-    return index >= count - 1 ? 0 : index + 1
+    return linkedIn ? { href: linkedIn.url, newTab: true } : null
 }
 
 export function relatedSkills(ids: string[], skills: SkillRef[]): SkillRef[] {

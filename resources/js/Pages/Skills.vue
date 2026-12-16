@@ -3,7 +3,6 @@ import { Head, router, usePage } from '@inertiajs/vue3'
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import Colophon from '@/Components/shell/Colophon.vue'
 import DepthChrome, { type ScreenId } from '@/Components/shell/DepthChrome.vue'
-import { useOpenContact } from '@/composables/useContact'
 import { useMediaQuery } from '@/composables/useMediaQuery'
 import { useMotionToggle } from '@/composables/useMotionToggle'
 import { useStageScale } from '@/composables/useStageScale'
@@ -25,12 +24,11 @@ const props = defineProps<{
 const page = usePage<{ shell: Shell }>()
 const brand = computed(() => page.props.shell.product)
 
-const openContact = useOpenContact()
 const isMobile = useMediaQuery('(max-width: 899px)')
 const { root: stageRoot, scale } = useStageScale(1440, 900)
 const { reduced, toggle: toggleMotion } = useMotionToggle()
 
-const railRoutes: Record<ScreenId, string> = { lobby: props.routes.lobby, projects: props.routes.projects, skills: props.routes.index, contact: '#' }
+const railRoutes: Record<ScreenId, string> = { lobby: props.routes.lobby, projects: props.routes.projects, skills: props.routes.index, contact: `${props.routes.lobby}#contact` }
 const standardHref = computed(() => withView(props.routes.index, 'standard'))
 
 interface LayerSpec {
@@ -107,13 +105,7 @@ function goTo(href: string) {
 }
 
 function onNavigate(id: ScreenId) {
-    if (id === 'contact') {
-        openContact()
-
-        return
-    }
-
-    goTo(id === 'lobby' ? props.routes.lobby : id === 'projects' ? props.routes.projects : props.routes.index)
+    goTo(railRoutes[id])
 }
 
 function onOpenStandard() {
@@ -301,7 +293,7 @@ onUnmounted(() => {
                 <div class="projects-mobile__bar">
                     <a class="projects-mobile__link" :href="routes.lobby" @click.prevent="onNavigate('lobby')">Lobby</a>
                     <a class="projects-mobile__link" :href="routes.projects" @click.prevent="onNavigate('projects')">Projects</a>
-                    <button type="button" class="projects-mobile__link" @click="openContact">Contact</button>
+                    <a class="projects-mobile__link" :href="railRoutes.contact" @click.prevent="onNavigate('contact')">Contact</a>
                 </div>
                 <Colophon />
             </div>

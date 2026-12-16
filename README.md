@@ -8,11 +8,11 @@ Each section is a sheet in a stack. You start in the Lobby and bring Projects, S
 
 ## Preview
 
-![Lobby](https://raw.githubusercontent.com/talhaali3301/holo-resume-concept/main/docs/screenshots/lobby.png)
+![Lobby](https://raw.githubusercontent.com/talhaforge/holo-resume-concept/main/docs/screenshots/lobby.png)
 
-![Projects Hall](https://raw.githubusercontent.com/talhaali3301/holo-resume-concept/main/docs/screenshots/projects.png)
+![Projects Hall](https://raw.githubusercontent.com/talhaforge/holo-resume-concept/main/docs/screenshots/projects.png)
 
-![Skills](https://raw.githubusercontent.com/talhaali3301/holo-resume-concept/main/docs/screenshots/skills.png)
+![Skills](https://raw.githubusercontent.com/talhaforge/holo-resume-concept/main/docs/screenshots/skills.png)
 
 ## Features
 
@@ -35,7 +35,7 @@ There is no login, admin panel or CMS. All content lives in one file, `content/p
 Requirements: PHP, Composer and Node.js.
 
 ```bash
-git clone https://github.com/talhaali3301/holo-resume-concept.git
+git clone https://github.com/talhaforge/holo-resume-concept.git
 cd holo-resume-concept
 composer install
 npm install
@@ -63,5 +63,5 @@ My name, skills and links are real. The six projects are samples written for thi
 ## Contact
 
 - Website: https://robocoders.dev/
-- LinkedIn: https://www.linkedin.com/in/talha-ali-b7959b132
-- GitHub: https://github.com/talhaali3301
+- LinkedIn: https://www.linkedin.com/in/talhaforge
+- GitHub: https://github.com/talhaforge
